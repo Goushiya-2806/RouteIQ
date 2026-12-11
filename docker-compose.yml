@@ -1,0 +1,44 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-routeiq}
+      POSTGRES_USER: ${POSTGRES_USER:-routeiq}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+      - redis
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://db:5432/${POSTGRES_DB:-routeiq}
+      SPRING_DATASOURCE_USERNAME: ${POSTGRES_USER:-routeiq}
+      SPRING_DATASOURCE_PASSWORD: ${POSTGRES_PASSWORD:-change_me}
+      JWT_SECRET: ${JWT_SECRET:-change_me_to_a_long_random_string_at_least_32_chars}
+      OSRM_URL: ${OSRM_URL:-http://osrm:5000}
+    ports:
+      - "8080:8080"
+
+  # OSRM (add in Phase 3). Download an OpenStreetMap extract of your city or
+  # state into ./osrm-data, preprocess it once (see docs/architecture.md),
+  # then uncomment this service.
+  # osrm:
+  #   image: osrm/osrm-backend
+  #   command: osrm-routed --algorithm mld /data/region.osrm
+  #   volumes:
+  #     - ./osrm-data:/data
+  #   ports:
+  #     - "5000:5000"
+
+volumes:
+  pgdata:

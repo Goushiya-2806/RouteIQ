@@ -1,0 +1,37 @@
+# This file is committed to Git, so it must NEVER contain real passwords or secrets.
+# Real values live in application-local.yml (ignored by Git) or in environment variables.
+server:
+  port: ${PORT:8080}
+spring:
+  application:
+    name: routeiq
+  datasource:
+    url: ${SPRING_DATASOURCE_URL}
+    username: ${SPRING_DATASOURCE_USERNAME}
+    password: ${SPRING_DATASOURCE_PASSWORD}
+    hikari:
+      maximum-pool-size: 5
+  jpa:
+    hibernate:
+      ddl-auto: none
+    open-in-view: false
+  flyway:
+    enabled: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+
+routeiq:
+  jwt-secret: ${JWT_SECRET}
+  jwt-expiry-minutes: 480
+  # Comma-separated list of frontend URLs allowed to call the API from a browser.
+  cors-origins: ${CORS_ORIGINS:http://localhost:5173}
+  # Creates admin/dispatcher/driver demo users when the users table is empty.
+  # Set SEED_DEMO_USERS=false in production.
+  seed-demo-users: ${SEED_DEMO_USERS:true}
+  osrm-url: ${OSRM_URL:http://localhost:5000}
+  optimizer:
+    threads: 4

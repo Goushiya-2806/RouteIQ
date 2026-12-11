@@ -1,0 +1,13 @@
+# Java / Maven
+target/
+*.class
+.idea/
+*.iml
+# Node
+node_modules/
+dist/
+# Env
+.env
+# OS
+.DS_Store
+application-local.yml
