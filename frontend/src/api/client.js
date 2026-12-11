@@ -1,7 +1,11 @@
 import axios from 'axios'
 import useAuthStore from '../store/useAuthStore.js'
 
-export const api = axios.create({ baseURL: `${import.meta.env.VITE_API_URL || ''}/api` })
+// In development the Vite proxy forwards /api to localhost:8080, so VITE_API_URL is empty.
+// In production (Vercel) set VITE_API_URL to the backend address, e.g. https://routeiq-api.onrender.com
+export const API_URL = (import.meta.env.VITE_API_URL || '').replace(/\/+$/, '')
+
+export const api = axios.create({ baseURL: `${API_URL}/api` })
 
 // Attach the JWT to every request.
 api.interceptors.request.use((config) => {
@@ -24,10 +28,14 @@ api.interceptors.response.use(
 )
 
 /** Turns an axios error into a message a person can read. */
-export const errorMessage = (error, fallback = 'Something went wrong') =>
-  error?.response?.data?.details?.length
-    ? error.response.data.details.join(', ')
-    : error?.response?.data?.message || (error?.request ? 'Cannot reach the server' : fallback)
+export const errorMessage = (error, fallback = 'Something went wrong') => {
+  const data = error?.response?.data
+  if (data?.details?.length) return data.details.join(', ')
+  if (data?.message) return data.message
+  if (error?.response) return `Server returned ${error.response.status}. Check the API address and server logs.`
+  if (error?.request) return 'Cannot reach the server'
+  return fallback
+}
 
 // ---- auth ----
 export const login = (email, password) =>
