@@ -8,12 +8,18 @@ import com.routeiq.auth.AppUser;
 import com.routeiq.auth.Role;
 import java.util.Optional;
 import org.junit.jupiter.api.Test;
+import org.springframework.test.util.ReflectionTestUtils;
 
 class JwtServiceTest {
 
     private static final String SECRET = "unit-test-secret-that-is-at-least-32-characters-long";
 
-    private final AppUser dispatcher = new AppUser("Dina", "dina@example.com", "hash", Role.DISPATCHER);
+    private final AppUser dispatcher = withId(new AppUser("Dina", "dina@example.com", "hash", Role.DISPATCHER));
+
+    private static AppUser withId(AppUser user) {
+        ReflectionTestUtils.setField(user, "id", 1L);
+        return user;
+    }
 
     @Test
     void tokenRoundTripKeepsEmailAndRole() {

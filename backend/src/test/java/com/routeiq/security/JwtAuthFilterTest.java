@@ -12,6 +12,7 @@ import org.springframework.mock.web.MockFilterChain;
 import org.springframework.mock.web.MockHttpServletRequest;
 import org.springframework.mock.web.MockHttpServletResponse;
 import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.util.ReflectionTestUtils;
 
 class JwtAuthFilterTest {
 
@@ -25,7 +26,9 @@ class JwtAuthFilterTest {
 
     @Test
     void validTokenSetsTheLoggedInUser() throws Exception {
-        String token = jwt.generateToken(new AppUser("Ann", "ann@example.com", "hash", Role.ADMIN));
+        AppUser ann = new AppUser("Ann", "ann@example.com", "hash", Role.ADMIN);
+        ReflectionTestUtils.setField(ann, "id", 1L);
+        String token = jwt.generateToken(ann);
         MockHttpServletRequest request = new MockHttpServletRequest();
         request.addHeader("Authorization", "Bearer " + token);
 

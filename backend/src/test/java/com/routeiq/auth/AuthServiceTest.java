@@ -15,6 +15,7 @@ import org.junit.jupiter.api.Test;
 import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
+import org.springframework.test.util.ReflectionTestUtils;
 
 class AuthServiceTest {
 
@@ -28,6 +29,7 @@ class AuthServiceTest {
         users = mock(UserRepository.class);
         service = new AuthService(users, encoder, jwt);
         AppUser driver = new AppUser("Dev", "dev@example.com", encoder.encode("Secret@123"), Role.DRIVER);
+        ReflectionTestUtils.setField(driver, "id", 1L);
         when(users.findByEmailIgnoreCase("dev@example.com")).thenReturn(Optional.of(driver));
         when(users.findByEmailIgnoreCase("nobody@example.com")).thenReturn(Optional.empty());
     }
