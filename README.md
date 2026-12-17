@@ -1,41 +1,190 @@
-# RouteIQ: Concurrent Multi-Vehicle Delivery Routing Engine
+# RouteIQ – Delivery Route Optimization System
 
-Last-mile delivery optimization platform.
+A full-stack delivery management platform designed to simplify delivery operations, visualize delivery locations, and support efficient route planning.
 
-**Stack:** Java 17, Spring Boot 3, PostgreSQL + PostGIS, Redis, React (Vite), Leaflet, OSRM, Docker, GitHub Actions.
+## Overview
 
-## Project layout
+RouteIQ is a web-based delivery management system that helps businesses manage delivery orders and monitor delivery operations through a centralized dashboard.
 
+The platform provides order management, depot management, role-based access, and interactive map visualization. It is designed to support route optimization algorithms to reduce unnecessary travel, improve delivery efficiency, and simplify logistics operations.
+
+## Key Features
+
+- **Authentication and Authorization:** Secure login using JWT authentication and role-based access.
+- **Dashboard:** Centralized view of delivery operations and order information.
+- **Order Management:** Manage and monitor delivery orders and their statuses.
+- **Depot Management:** Maintain depot information and visualize depot locations.
+- **Interactive Maps:** Display delivery locations using Leaflet maps.
+- **Route Optimization:** Planned integration of Nearest Neighbour and 2-opt algorithms for efficient delivery sequencing.
+
+## Technology Stack
+
+| Layer | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML, CSS |
+| Backend | Java 17, Spring Boot |
+| Database | PostgreSQL, Supabase |
+| Authentication | JWT, Spring Security |
+| Maps | Leaflet |
+| Build Tool | Maven |
+| Deployment | Render, Vercel |
+
+## System Architecture
+
+```text
+                 Dispatcher / Admin
+                         |
+                         v
+                 React Frontend
+                         |
+                    REST APIs
+                         |
+                         v
+                Spring Boot Backend
+                         |
+             Spring Security + JWT
+                         |
+                         v
+                   PostgreSQL
+                         |
+                         v
+                 Delivery Data
 ```
-routeiq/
-├── backend/      Spring Boot API + optimization engine (Java)
-├── frontend/     React app: dispatcher dashboard, driver PWA, customer tracking
-├── docs/         Architecture, database design, API list, roadmap
-├── benchmarks/   Solver benchmarks (Solomon VRPTW instances)
-├── docker-compose.yml
-└── .github/workflows/ci.yml
+
+## Project Structure
+
+```text
+RouteIQ/
+│
+├── backend/
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   └── resources/
+│   │   └── test/
+│   └── pom.xml
+│
+├── frontend/
+│   ├── src/
+│   ├── public/
+│   ├── package.json
+│   └── vercel.json
+│
+└── README.md
 ```
 
-## Run locally
+## Getting Started
 
-1. Copy `.env.example` to `.env` and edit the values.
-2. Start the database and Redis: `docker compose up -d db redis`
-3. Backend: `cd backend && mvn spring-boot:run` (API at http://localhost:8080, Swagger UI at /swagger-ui.html)
-4. Frontend: `cd frontend && npm install && npm run dev` (http://localhost:5173)
+### Prerequisites
 
-## What is already included
+Install the following before running the project:
 
-- Flyway schema with all core tables and PostGIS
-- Orders module: create, list, get, validated status transitions
-- Optimizer package (no Spring dependency): min-heap, graph, Dijkstra, A*, 2-opt, with unit tests
-- STOMP WebSocket configuration
-- React skeleton with three role-based pages and a map component
-- Docker Compose and CI pipeline
+- Java 17
+- Maven
+- Node.js and npm
+- PostgreSQL database
 
-## What you build next
+### 1. Clone the Repository
 
-Follow `docs/roadmap.md`. Start with phase 1 (JWT security, remaining CRUD modules), then the VRP solver.
+```bash
+git clone YOUR_GITHUB_REPOSITORY_URL
+cd RouteIQ
+```
 
-## Note
+### 2. Backend Setup
 
-This is a starter. Security is set to permit-all for development until you add the JWT filter in phase 1.
+Navigate to the backend folder:
+
+```bash
+cd backend
+```
+
+Configure the PostgreSQL database connection and required application environment variables.
+
+Start the Spring Boot application:
+
+```bash
+mvn spring-boot:run
+```
+
+The backend runs at:
+
+```text
+http://localhost:8080
+```
+
+Check backend health:
+
+```text
+http://localhost:8080/actuator/health
+```
+
+### 3. Frontend Setup
+
+Open another terminal and navigate to the frontend folder:
+
+```bash
+cd frontend
+```
+
+Install dependencies:
+
+```bash
+npm install
+```
+
+Configure the frontend API URL in the `.env` file:
+
+```env
+VITE_API_URL=http://localhost:8080
+```
+
+Start the development server:
+
+```bash
+npm run dev
+```
+
+The frontend runs at:
+
+```text
+http://localhost:5173
+```
+
+## Application Workflow
+
+1. Admin or dispatcher logs into the application.
+2. Delivery orders are managed through the dashboard.
+3. Depot information is maintained in the system.
+4. Delivery locations are displayed on an interactive map.
+5. Order statuses can be updated as delivery operations progress.
+6. Future route optimization functionality will calculate efficient delivery sequences.
+
+## Future Enhancements
+
+- Implement Nearest Neighbour and 2-opt route optimization algorithms.
+- Integrate OSRM for road-based distance and travel-time calculations.
+- Add vehicle and driver management.
+- Introduce vehicle capacity and delivery time-window constraints.
+- Implement route visualization with numbered delivery stops.
+- Add real-time driver location tracking.
+- Develop analytics dashboards for delivery performance.
+- Add CSV-based bulk order import.
+
+## Deployment
+
+The application is designed for cloud deployment:
+
+- **Backend:** Render
+- **Frontend:** Vercel
+- **Database:** Supabase PostgreSQL
+
+## Project Goal
+
+The goal of RouteIQ is to build a practical delivery management and route planning solution that helps logistics businesses organize orders, visualize delivery operations, and reduce transportation inefficiencies.
+
+---
+
+**Project:** RouteIQ – Delivery Route Optimization System  
+**Domain:** Full-Stack Development | Logistics Technology  
+**Status:** Under Development
